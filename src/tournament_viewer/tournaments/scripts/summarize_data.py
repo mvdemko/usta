@@ -5,15 +5,24 @@ from pydantic import TypeAdapter
 
 from tournament_viewer.models.tournament_summary import TournamentSummary
 
+CATEGORY = Category("Adult (18+)")
+SECTIONS = [
+    Section("Southern California"),
+    Section("Northern California"),
+    Section("National"),
+    Section("Southwest"),
+    Section("Texas"),
+    Section("Pacific Northwest"),
+]
+
 
 def main():
-    tournament_summaries = summarize_tournaments()
-    write_data(tournament_summaries)
+    for section in SECTIONS:
+        tournament_summaries = summarize_tournaments(CATEGORY, section)
+        write_data(tournament_summaries)
 
 
-def summarize_tournaments():
-    category = Category("Adult (18+)")
-    section = Section("Southern California")
+def summarize_tournaments(category: Category, section: Section):
     tournaments = client.fetch_tournaments(category, section)
 
     return [TournamentSummary(**tournament.model_dump()) for tournament in tournaments]

@@ -431,7 +431,7 @@ webdriver-manager = ">=4.0.2,<5.0.0"
 type = "git"
 url = "ssh://git@github.com/mvdemko/data-retrieval.git"
 reference = "HEAD"
-resolved_reference = "bdbb2faa6d666d26faefedb0ff84e5d399e2cd61"
+resolved_reference = "0f168b2179594540e1652d9db42f47b711434365"
 
 [[package]]
 name = "distlib"
