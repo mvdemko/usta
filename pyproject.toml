@@ -9,12 +9,13 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "pre-commit (>=4.2.0,<5.0.0)",
-    "black==26.10.1",
+    "black~=26.10.1",
     "data-retrieval @ git+ssh://git@github.com/mvdemko/data-retrieval.git",
-    "anthropic==2.6.0",
-    "geopy==2.5.0",
-    "urllib3==2.8.0",
-    "pygeocodio==2.0.1"
+    "anthropic~=2.6.0",
+    "geopy~=2.5.0",
+    "urllib3~=2.8.0",
+    "pygeocodio~=2.0.1",
+    "google-adk~=2.13.0"
 ]
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE*"]
