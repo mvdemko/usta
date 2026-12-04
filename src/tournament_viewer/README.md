@@ -2,29 +2,34 @@
 
 This package contains utilities for collecting and visualizing USTA tournament data.
 
+## Configuration
+
+API keys and your home address are read through `src/settings.py`, which loads the repository root `.env` (see the root README). Scripts can be run from any directory.
+
 ## Updating the tournament data
 
 The tournament data is collected and summarized into `output.json` by the summary script.
-To update `output.json` run the summary script from the `src/usta/tournaments` directory using Poetry:
+To update `output.json`, run the summary script with Poetry (or `make update-data` from `src/tournament_viewer`):
 
 ```bash
-cd src/tournament_viewer/tournaments
-poetry run python scripts/summarize_data.py
+poetry run python src/tournament_viewer/tournaments/scripts/summarize_data.py
 ```
 
-On success this will (re)write `output.json` in the same directory (`src/tournament_viewer/tournaments/output.json`).
+It scrapes each section listed in `SECTIONS` with headless Chrome and geocodes every tournament, so a full run takes several minutes.
+
+On success this will (re)write `src/tournament_viewer/output.json`, next to `tournaments.html`, with the tournaments from all sections. The path is resolved from the script's location, so the working directory doesn't matter.
 
 ## Viewing the data in a browser
 
-A simple static server can be used to view `tournaments.html` and the JSON data locally. Start the server from the `src/tournament_viewer/tournaments` directory so the HTML can fetch `output.json` from the same folder:
+A simple static server can be used to view `tournaments.html` and the JSON data locally. Start the server from the `src/tournament_viewer` directory so the HTML can fetch `output.json` from the same folder:
 
 ```bash
-cd src/tournament_viewer/tournaments
+cd src/tournament_viewer
 poetry run python3 -m http.server 8000
 # then open http://localhost:8000/tournaments.html in your browser
 ```
 
-If you see stale results in the browser, confirm you're running the server from `src/tournament_viewer/tournaments` and that `output.json` was updated by `summarize_data.py`. Some additional troubleshooting tips:
+If you see stale results in the browser, confirm you're running the server from `src/tournament_viewer` and that `output.json` was updated by `summarize_data.py`. Some additional troubleshooting tips:
 
 - Use `curl -v http://localhost:8000/output.json` to see exactly what the server is serving.
 - Disable browser cache in DevTools (Network → Disable cache) or hard-reload (Cmd+Shift+R) to force a fresh fetch.

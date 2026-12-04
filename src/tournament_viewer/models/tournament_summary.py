@@ -1,9 +1,8 @@
-import os
-
 from data_retrieval.usta.tournaments.models.player import Player
 from data_retrieval.usta.tournaments.models.tournament import Tournament
 from pydantic import Field
 
+from settings import settings
 from tournament_viewer.tournaments.utils import calculate_distance
 
 
@@ -16,7 +15,7 @@ class TournamentSummary(Tournament):
         super().__init__(**data)
         self.players_by_event = self._calculate_players_by_event()
         self.distance_from_home_mi = calculate_distance(
-            os.getenv("HOME_ADDRESS"), self.facility.location
+            settings.home_address, self.facility.location
         )
 
     def _calculate_players_by_event(self) -> dict[str, int]:

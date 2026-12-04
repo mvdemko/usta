@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from data_retrieval.usta.tournaments import client
 from data_retrieval.usta.tournaments.models.category import Category
 from data_retrieval.usta.tournaments.models.section import Section
@@ -15,11 +17,15 @@ SECTIONS = [
     Section("Pacific Northwest"),
 ]
 
+# tournaments.html fetches output.json from its own directory: src/tournament_viewer/
+OUTPUT_PATH = Path(__file__).resolve().parents[2] / "output.json"
+
 
 def main():
+    tournament_summaries = []
     for section in SECTIONS:
-        tournament_summaries = summarize_tournaments(CATEGORY, section)
-        write_data(tournament_summaries)
+        tournament_summaries.extend(summarize_tournaments(CATEGORY, section))
+    write_data(tournament_summaries)
 
 
 def summarize_tournaments(category: Category, section: Section):
@@ -33,8 +39,7 @@ def write_data(tournament_summaries: list[TournamentSummary]) -> None:
     json_data_adapter = adapter.dump_json(tournament_summaries, indent=4).decode(
         "utf-8"
     )
-    file_path = "output.json"
-    with open(file_path, "w") as f:
+    with open(OUTPUT_PATH, "w") as f:
         f.write(json_data_adapter)
 
 

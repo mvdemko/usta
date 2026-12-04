@@ -1,18 +1,18 @@
 import anthropic
-from dotenv import load_dotenv
+
+from settings import settings
 
 
 def main():
-    load_dotenv()
     message = generate_visualization()
     print(message.content[0].text)
-    # cd src/usta/tournaments
+    # cd src/tournament_viewer
     # poetry run python3 -m http.server
     # enter http://localhost:8000/tournaments.html in the browser
 
 
 def generate_visualization():
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(api_key=settings.anthropic_api_key)
     prompt_text = get_prompt_text()
     message = client.messages.create(
         model="claude-opus-4-20250514",

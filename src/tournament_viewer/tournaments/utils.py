@@ -1,8 +1,9 @@
 import logging
-import os
 
 from geocodio import GeocodioClient
 from geopy.distance import geodesic
+
+from settings import settings
 
 logging.basicConfig(
     level=logging.ERROR, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -10,8 +11,7 @@ logging.basicConfig(
 
 
 def calculate_distance(location1: str, location2: str) -> int:
-    api_key = os.getenv("GEOCODIO_API_KEY")
-    client = GeocodioClient(api_key)
+    client = GeocodioClient(settings.geocodio_api_key)
 
     try:
         # Geocode the first location

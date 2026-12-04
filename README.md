@@ -1,48 +1,58 @@
 # USTA
 
-This repository contains utilities for collecting and visualizing USTA tournament data.
+Utilities for USTA league and tournament play. The repository contains two packages under `src/`:
 
-## Updating the tournament data
+| Package | What it does |
+| --- | --- |
+| [`tournament_viewer`](src/tournament_viewer/README.md) | Collects USTA tournament data, summarizes it into `output.json`, and shows it on a Leaflet map (`tournaments.html`). |
+| [`agent`](src/agent/README.md) | A Google ADK agent that runs on Claude through LiteLLM. |
 
-The tournament data is collected and summarized into `output.json` by the summary script.
-To update `output.json` run the summary script from the `src/usta/tournaments` directory using Poetry:
+Shared configuration lives in `src/settings.py`.
+
+## Setup
+
+Requirements:
+
+- Python 3.14 (pinned in `.python-version`)
+- [Poetry](https://python-poetry.org/) 2.x
+- SSH access to GitHub, because the `data-retrieval` dependency is installed from `git+ssh://git@github.com/mvdemko/data-retrieval.git`
+
+Install the dependencies and the local packages:
 
 ```bash
-cd src/usta/tournaments
-poetry run python scripts/summarize_data.py
+poetry install
 ```
 
-On success this will (re)write `output.json` in the same directory (`src/usta/tournaments/output.json`).
+### Environment variables
 
-## Viewing the data in a browser
-
-A simple static server can be used to view `tournaments.html` and the JSON data locally. Start the server from the `src/usta/tournaments` directory so the HTML can fetch `output.json` from the same folder:
+Create a `.env` file in the repository root:
 
 ```bash
-cd src/usta/tournaments
-poetry run python3 -m http.server 8000
-# then open http://localhost:8000/tournaments.html in your browser
+ANTHROPIC_API_KEY=...
+GEOCODIO_API_KEY=...
+HOME_ADDRESS=...
 ```
 
-If you see stale results in the browser, confirm you're running the server from `src/usta/tournaments` and that `output.json` was updated by `summarize_data.py`. Some additional troubleshooting tips:
+| Variable | Used by |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | `agent`, and `generate_html.py` in `tournament_viewer` |
+| `GEOCODIO_API_KEY` | `tournament_viewer`, to geocode tournament locations |
+| `HOME_ADDRESS` | `tournament_viewer`, to compute `distance_from_home_mi` |
 
-- Use `curl -v http://localhost:8000/output.json` to see exactly what the server is serving.
-- Disable browser cache in DevTools (Network → Disable cache) or hard-reload (Cmd+Shift+R) to force a fresh fetch.
-- The HTML uses a plain `fetch('output.json')`, so it expects `output.json` to be in the same directory as `tournaments.html`.
+`.env` is listed in `.gitignore`, so don't commit it.
 
-Note: For best results open the URL in Google Chrome. Safari may cache requests more aggressively while you're developing and can appear to show stale JSON.
+`src/settings.py` loads this file by absolute path, so commands work from any directory.
 
-## HTML generation script
+Usage for each package is documented in its own README (linked in the table above).
 
-There is also a helper script that can generate or regenerate `tournaments.html` programmatically:
+## Development
 
-- `src/usta/tournaments/scripts/generate_html.py`
+`black` and `pre-commit` are in Poetry's `dev` group (installed by default). Pre-commit hooks are configured in `.pre-commit-config.yaml`:
 
-The script contains logic (and a prompt used with Anthropic) to produce a map-based visualization HTML file. The repository also includes a hand-written `tournaments.html` that fetches `output.json` and renders the data on a Leaflet map.
+```bash
+poetry run pre-commit install
+```
 
-When developing, you can either edit the included `tournaments.html` directly or regenerate it with `generate_html.py` and then serve the directory as shown above.
+## License
 
-## Notes
-
-- Always run the `summarize_data.py` script before serving to ensure `output.json` is up to date.
-- For development, you can modify `tournaments.html` to add cache-busting for `output.json` (for example, append `?ts=${Date.now()}` or use `fetch('output.json', { cache: 'no-store' })`).
+GPL-3.0-or-later. See [`LICENSE`](LICENSE).

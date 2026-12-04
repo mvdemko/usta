@@ -6,22 +6,30 @@ authors = [
     {name = "Maegen Demko",email = "mvd326@gmail.com"}
 ]
 readme = "README.md"
-requires-python = "~=3.15"
+requires-python = ">=3.14,<3.15"
 dependencies = [
-    "pre-commit (>=4.2.0,<5.0.0)",
-    "black~=26.10.1",
     "data-retrieval @ git+ssh://git@github.com/mvdemko/data-retrieval.git",
     "anthropic~=2.6.0",
     "geopy~=2.5.0",
     "urllib3~=2.8.0",
     "pygeocodio~=2.0.1",
-    "google-adk~=2.13.0"
+    "google-adk~=2.13.0",
+    "litellm~=1.108.1",
+    "pydantic-settings (>=2.16.2,<3.0.0)"
 ]
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE*"]
 
 [tool.poetry]
-packages = [{include = "tournament_viewer", from = "src"}]
+packages = [
+    {include = "tournament_viewer", from = "src"},
+    {include = "agent", from = "src"},
+    {include = "settings.py", from = "src"},
+]
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = ">=4.2.0,<5.0.0"
+black = "~26.10.1"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
