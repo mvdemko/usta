@@ -249,3 +249,7 @@ GitHub.sublime-settings
 *.zip
 *.json
 .env
+
+# Agent-started data refreshes
+src/tournament_viewer/.refresh.pid
+src/tournament_viewer/refresh.log

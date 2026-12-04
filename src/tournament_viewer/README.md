@@ -15,6 +15,8 @@ To update `output.json`, run the summary script with Poetry (or `make update-dat
 poetry run python src/tournament_viewer/tournaments/scripts/summarize_data.py
 ```
 
+To scrape only some sections, pass `--section` once per section, for example `--section "Southern California"`. The new `output.json` contains only those sections.
+
 It scrapes each section listed in `SECTIONS` with headless Chrome and geocodes every tournament, so a full run takes several minutes.
 
 On success this will (re)write `src/tournament_viewer/output.json`, next to `tournaments.html`, with the tournaments from all sections. The path is resolved from the script's location, so the working directory doesn't matter.

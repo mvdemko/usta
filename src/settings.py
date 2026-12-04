@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     anthropic_api_key: str
     geocodio_api_key: str
     home_address: str
+    # Port for the local static server that serves the tournament map
+    map_port: int = 8000
 
 
 settings = Settings()

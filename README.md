@@ -38,6 +38,7 @@ HOME_ADDRESS=...
 | `ANTHROPIC_API_KEY` | `agent`, and `generate_html.py` in `tournament_viewer` |
 | `GEOCODIO_API_KEY` | `tournament_viewer`, to geocode tournament locations |
 | `HOME_ADDRESS` | `tournament_viewer`, to compute `distance_from_home_mi` |
+| `MAP_PORT` | Optional. Port for the tournament map that the `agent` links to. Defaults to 8000. |
 
 `.env` is listed in `.gitignore`, so don't commit it.
 

@@ -8,6 +8,7 @@ from tournament_viewer.tournaments.utils import calculate_distance
 
 class TournamentSummary(Tournament):
     players: list[Player] = Field(exclude=True)
+    section: str | None = None
     players_by_event: dict[str, int] = None
     distance_from_home_mi: int = None
 
